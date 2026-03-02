@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoolPal - 让内容创作更酷、更高效</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .features {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-top: -40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #667eea;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            padding: 30px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .demo-section {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+        .demo-section h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #667eea;
+        }
+        
+        .demo-output {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            overflow-x: auto;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .pricing {
+            margin-top: 60px;
+        }
+        
+        .pricing h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #667eea;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .pricing-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+        
+        .pricing-card li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        footer a {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .features {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 CoolPal</h1>
+            <p class="tagline">让内容创作更酷、更高效</p>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9;">
+                输入 1 篇文章 → 自动生成 15+ 个社交媒体帖子<br>
+                适配微博、小红书、LinkedIn、微信公众号
+            </p>
+            <a href="https://t.me/MaxiHuang" class="cta-button">预约免费演示 →</a>
+        </header>
+        
+        <div class="features">
+            <h2>为什么选择 CoolPal？</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>⚡️ 10 倍效率提升</h3>
+                    <p>人工写 15 个帖子需要 2-3 小时，CoolPal 只需 2-3 分钟。把时间留给真正需要创造力的工作。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🎯 平台自动适配</h3>
+                    <p>微博的短小精悍、小红书的生活化、LinkedIn 的专业感——自动调整风格，无需手动修改。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>💰 超高 ROI</h3>
+                    <p>¥299/月，每天不到 10 块钱。少喝两杯奶茶，换来每天多睡 1 小时。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔒 数据安全</h3>
+                    <p>所有内容加密处理，可随时导出和删除。签署保密协议，保护你的创意和策略。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📊 持续优化</h3>
+                    <p>系统持续学习你的内容风格，越用越懂你。定期更新模板，跟上平台趋势。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🤝 专属支持</h3>
+                    <p>专属客户经理，快速响应问题。定期使用培训，帮你最大化利用工具。</p>
+                </div>
+            </div>
+            
+            <div class="demo-section">
+                <h3>📝 演示：输入 → 输出</h3>
+                <p style="margin-bottom: 20px; color: #666;">以下是真实客户的使用案例：</p>
+                
+                <div class="demo-output">
+<strong>输入（一篇产品介绍）：</strong>
+我们刚刚推出了全新的智能办公助手 ProMax 3000。这是一款基于 AI 的桌面应用程序，可以帮助知识工作者自动化日常任务...
+
+<strong>输出（15+ 个帖子，节选）：</strong>
+
+🐦 微博：
+"刚上线的 ProMax 3000 太香了！AI 自动帮你分类邮件，省了 80% 处理时间。打工人必备神器啊 👏 #效率工具 #AI 办公"
+
+📕 小红书：
+"姐妹们！发现一个神仙办公工具！！💻✨ 之前每天处理邮件要 2 小时，现在自动分类，重要邮件一眼看到..."
+
+💼 LinkedIn:
+"【效率革命】为什么聪明的管理者都在用 AI 助手？作为团队管理者，我们每天被琐事淹没：邮件、会议、报表..."
+
+<strong>效果对比：</strong>
+- 人工撰写：2-3 小时，成本 ¥500-1000
+- CoolPal：2-3 分钟，成本 ¥0.5
+- 效率提升：10 倍，成本降低：100 倍
+                </div>
+            </div>
+            
+            <div class="pricing">
+                <h2>💳 服务套餐</h2>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>入门版</h3>
+                        <div class="price">¥2,999<span> + ¥599/月</span></div>
+                        <ul>
+                            <li>1 个自动化流程</li>
+                            <li>单平台集成</li>
+                            <li>50 条知识库</li>
+                            <li>30 天技术支持</li>
+                            <li>适合个人创作者</li>
+                        </ul>
+                        <a href="https://t.me/MaxiHuang" class="cta-button" style="font-size: 1rem; padding: 10px 30px;">咨询</a>
+                    </div>
+                    
+                    <div class="pricing-card featured">
+                        <div style="background: #667eea; color: white; padding: 5px; border-radius: 5px; margin-bottom: 15px; font-size: 0.9rem;">⭐ 最受欢迎</div>
+                        <h3>专业版</h3>
+                        <div class="price">¥9,999<span> + ¥1,999/月</span></div>
+                        <ul>
+                            <li>3 个自动化流程</li>
+                            <li>多平台集成</li>
+                            <li>500 条知识库</li>
+                            <li>数据分析报表</li>
+                            <li>90 天技术支持</li>
+                            <li>适合中小团队</li>
+                        </ul>
+                        <a href="https://t.me/MaxiHuang" class="cta-button" style="font-size: 1rem; padding: 10px 30px;">咨询</a>
+                    </div>
+                    
+                    <div class="pricing-card">
+                        <h3>企业版</h3>
+                        <div class="price">¥29,999<span> + ¥5,999/月</span></div>
+                        <ul>
+                            <li>不限自动化流程</li>
+                            <li>全平台 + 定制 API</li>
+                            <li>无限知识库</li>
+                            <li>专属客户经理</li>
+                            <li>全年技术支持</li>
+                            <li>适合大型企业</li>
+                        </ul>
+                        <a href="https://t.me/MaxiHuang" class="cta-button" style="font-size: 1rem; padding: 10px 30px;">咨询</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2026 CoolPal - AI 自动化服务</p>
+            <p>预约演示：<a href="https://t.me/MaxiHuang">@MaxiHuang</a></p>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                早期客户优惠：前 10 名免 setup fee 🎉
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
